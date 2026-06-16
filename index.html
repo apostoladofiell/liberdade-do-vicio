@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liberdade do Vício — Devocional Católico de 30 Dias</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0A0A18;
+    color: #E8E8F0;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .page { max-width: 720px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(180deg, #12122A 0%, #0E0E22 100%);
+    border-bottom: 1px solid #C9A96E44;
+    padding: 80px 24px 64px;
+    text-align: center;
+  }
+
+  .hero-inner { max-width: 620px; margin: 0 auto; }
+
+  .tag {
+    display: inline-block;
+    background: #C9A96E18;
+    color: #C9A96E;
+    border: 1px solid #C9A96E44;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    padding: 6px 16px;
+    border-radius: 40px;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 6vw, 54px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em { color: #C9A96E; font-style: italic; }
+
+  .hero-sub {
+    font-size: 17px;
+    color: #ffffffaa;
+    max-width: 500px;
+    margin: 0 auto 32px;
+    line-height: 1.75;
+  }
+
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: #C9A96E;
+    margin: 0 auto 24px;
+  }
+
+  .verse {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #C9A96E;
+  }
+
+  /* SECTIONS */
+  .section { padding: 64px 0 0; }
+
+  .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #C9A96E;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  /* CARD */
+  .card {
+    background: #12122A;
+    border: 1px solid #C9A96E22;
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  .pain-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 20px;
+  }
+
+  .pain-p {
+    font-size: 16px;
+    color: #ffffffbb;
+    line-height: 1.85;
+    margin-bottom: 16px;
+  }
+
+  .pain-p:last-child { margin-bottom: 0; }
+  .pain-p strong { color: #fff; font-weight: 500; }
+
+  /* FEATURES */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 520px) { .feat-grid { grid-template-columns: 1fr; } }
+
+  .feat {
+    background: #1A1A38;
+    border: 1px solid #C9A96E18;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .feat-icon {
+    width: 36px;
+    height: 36px;
+    background: #C9A96E18;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .feat-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .feat-desc {
+    font-size: 13px;
+    color: #ffffff88;
+    line-height: 1.5;
+  }
+
+  /* SAINTS */
+  .saints { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+  .saint {
+    background: #1A1A38;
+    border: 1px solid #C9A96E22;
+    border-radius: 40px;
+    padding: 5px 14px;
+    font-size: 13px;
+    color: #C9A96Ecc;
+  }
+
+  /* DAYS LIST */
+  .days-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .days-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: #ffffffaa;
+    line-height: 1.5;
+  }
+
+  .days-list li::before {
+    content: '✦';
+    color: #C9A96E;
+    font-size: 10px;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .days-list li strong { color: #fff; font-weight: 500; }
+
+  /* FOR WHO */
+  .for-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 520px) { .for-grid { grid-template-columns: 1fr; } }
+
+  .for-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 15px;
+    color: #ffffffaa;
+    line-height: 1.5;
+  }
+
+  .for-item .check {
+    color: #C9A96E;
+    font-size: 16px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  /* TESTIMONIALS */
+  .testimonial {
+    background: #12122A;
+    border-left: 3px solid #C9A96E;
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+
+  .stars { color: #C9A96E; font-size: 13px; margin-bottom: 10px; }
+
+  .testimonial p {
+    font-size: 15px;
+    color: #ffffffaa;
+    line-height: 1.8;
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+
+  .testimonial span {
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+  }
+
+  /* CTA */
+  .cta-box {
+    background: linear-gradient(160deg, #1A1A38 0%, #12122A 100%);
+    border: 1px solid #C9A96E44;
+    border-radius: 20px;
+    padding: 48px 32px;
+    text-align: center;
+    margin-top: 64px;
+  }
+
+  .price-label {
+    font-size: 14px;
+    color: #ffffff55;
+    margin-bottom: 8px;
+  }
+
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .price sup { font-size: 28px; vertical-align: super; }
+
+  .price-note {
+    font-size: 13px;
+    color: #C9A96E;
+    margin-bottom: 32px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: #C9A96E;
+    color: #0A0A18;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+    padding: 18px 48px;
+    border-radius: 60px;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    max-width: 380px;
+    width: 100%;
+    margin-bottom: 20px;
+    transition: background 0.2s;
+  }
+
+  .btn:hover { background: #dbb97e; }
+
+  .guarantee {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #ffffff44;
+  }
+
+  .guarantee::before { content: '🔒'; font-size: 14px; }
+
+  /* SEPARATOR */
+  .sep {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 0;
+  }
+
+  .sep-line { flex: 1; height: 1px; background: #C9A96E22; }
+  .sep-dot { width: 6px; height: 6px; border-radius: 50%; background: #C9A96E; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 48px 0 0;
+    font-size: 13px;
+    color: #ffffff33;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="tag">✦ Devocional Católico · 30 Dias ✦</div>
+    <h1>Você já tentou parar.<br><em>E não conseguiu.</em></h1>
+    <p class="hero-sub">Este guia foi escrito para esse momento — não para quando você já venceu, mas para quando você ainda está no meio da luta.</p>
+    <div class="divider"></div>
+    <p class="verse">"Conhecereis a verdade, e a verdade vos libertará." — João 8:32</p>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="section">
+    <span class="label">A realidade que ninguém fala</span>
+    <div class="card">
+      <h2 class="pain-title">O vício não é falta de fé.<br>É uma batalha real — e você não precisa travá-la sozinho.</h2>
+      <p class="pain-p">Você reza, promete, tenta — e cai de novo. A vergonha aparece. O silêncio se instala. E a sensação de que <strong>talvez você seja o único que não consegue mudar</strong> começa a parecer verdade.</p>
+      <p class="pain-p">Santo Agostinho também caiu. Muitas vezes. Durante anos. E foi alcançado pela graça assim mesmo.</p>
+      <p class="pain-p"><strong>A liberdade não começa quando você para de cair. Começa quando você para de desistir de se levantar.</strong></p>
+    </div>
+  </div>
+
+  <div class="sep"><div class="sep-line"></div><div class="sep-dot"></div><div class="sep-line"></div></div>
+
+  <div class="section">
+    <span class="label">O que você vai encontrar</span>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-icon">📖</div>
+        <div>
+          <p class="feat-title">30 reflexões profundas</p>
+          <p class="feat-desc">Uma para cada dia, com linguagem direta e tocante</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">✝️</div>
+        <div>
+          <p class="feat-title">Versículos bíblicos</p>
+          <p class="feat-desc">A Palavra de Deus como âncora de cada dia</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🌹</div>
+        <div>
+          <p class="feat-title">Presença de Nossa Senhora</p>
+          <p class="feat-desc">Intercedendo por você ao longo de toda a jornada</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🎯</div>
+        <div>
+          <p class="feat-title">Desafio prático diário</p>
+          <p class="feat-desc">Ações concretas, não apenas leitura</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">⛪</div>
+        <div>
+          <p class="feat-title">Sacramentos como ferramentas</p>
+          <p class="feat-desc">Confissão e Eucaristia no combate real</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">✍️</div>
+        <div>
+          <p class="feat-title">Espaço para anotações</p>
+          <p class="feat-desc">Para registrar sua jornada dia a dia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><div class="sep-line"></div><div class="sep-dot"></div><div class="sep-line"></div></div>
+
+  <div class="section">
+    <span class="label">Santos que também lutaram</span>
+    <div class="card">
+      <p class="pain-p" style="margin-bottom:16px;">Ao longo dos 30 dias, você vai caminhar ao lado de quem entende a batalha de verdade:</p>
+      <div class="saints">
+        <span class="saint">Santo Agostinho</span>
+        <span class="saint">São João Paulo II</span>
+        <span class="saint">Nossa Senhora</span>
+        <span class="saint">Santa Mônica</span>
+        <span class="saint">São Miguel Arcanjo</span>
+        <span class="saint">Santa Teresinha</span>
+        <span class="saint">São João da Cruz</span>
+        <span class="saint">Santa Maria Goretti</span>
+        <span class="saint">São Pio de Pietrelcina</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><div class="sep-line"></div><div class="sep-dot"></div><div class="sep-line"></div></div>
+
+  <div class="section">
+    <span class="label">Alguns dos 30 dias</span>
+    <div class="card">
+      <ul class="days-list">
+        <li><strong>Dia 1</strong> — O dia em que você parou de mentir para si mesmo</li>
+        <li><strong>Dia 2</strong> — Nossa Senhora e a sua luta</li>
+        <li><strong>Dia 3</strong> — O sacramento que você está evitando</li>
+        <li><strong>Dia 5</strong> — A noite mais longa</li>
+        <li><strong>Dia 8</strong> — A mentira da última vez</li>
+        <li><strong>Dia 12</strong> — O terço como arma espiritual</li>
+        <li><strong>Dia 15</strong> — São Miguel e a batalha espiritual</li>
+        <li><strong>Dia 16</strong> — Pornografia e a Teologia do Corpo</li>
+        <li><strong>Dia 23</strong> — Para os que caíram muitas vezes</li>
+        <li><strong>Dia 30</strong> — Livre</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sep"><div class="sep-line"></div><div class="sep-dot"></div><div class="sep-line"></div></div>
+
+  <div class="section">
+    <span class="label">Este guia é para você se...</span>
+    <div class="for-grid">
+      <div class="for-item"><span class="check">✦</span><span>Já tentou parar e voltou mais de uma vez</span></div>
+      <div class="for-item"><span class="check">✦</span><span>Sente vergonha de levar isso à Confissão</span></div>
+      <div class="for-item"><span class="check">✦</span><span>Quer se libertar mas não sabe por onde começar</span></div>
+      <div class="for-item"><span class="check">✦</span><span>Acredita em Deus mas sente que Ele está distante</span></div>
+      <div class="for-item"><span class="check">✦</span><span>Está cansado de lutar sozinho no silêncio</span></div>
+      <div class="for-item"><span class="check">✦</span><span>Quer uma jornada séria, não superficial</span></div>
+    </div>
+  </div>
+
+  <div class="sep"><div class="sep-line"></div><div class="sep-dot"></div><div class="sep-line"></div></div>
+
+  <div class="section">
+    <span class="label">O que dizem</span>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Nunca pensei que um devocional pudesse me fazer chorar de alívio. Cada reflexão parecia escrita pra mim. Cheguei ao dia 30 diferente."</p>
+      <span>— M.F., 34 anos</span>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"O dia sobre a Confissão me fez voltar ao sacramento depois de anos me esquivando. Isso valeu mais do que qualquer preço."</p>
+      <span>— R.A., 27 anos</span>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Finalmente um material católico que não tem medo de falar sobre o vício de verdade. Sem julgamento, sem discurso vazio."</p>
+      <span>— C.S., 41 anos</span>
+    </div>
+  </div>
+
+  <div class="cta-box">
+    <p class="price-label">Acesso imediato ao ebook completo</p>
+    <p class="price"><sup>R$</sup>27</p>
+    <p class="price-note">pagamento único · entrega instantânea</p>
+    <a href="SEU_LINK_KIWIFY_AQUI" class="btn">Quero a minha liberdade →</a>
+    <p class="guarantee">Compra segura · Receba agora · Leia no celular ou computador</p>
+  </div>
+
+  <footer>
+    <p>© 2025 Liberdade do Vício · Todos os direitos reservados</p>
+  </footer>
+
+</div>
+</body>
+</html>
